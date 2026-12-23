@@ -16,7 +16,8 @@
         {
           "titulo": { "eu": "Bostdunen zirkulua", "es": "Círculo de quintas" },
           "descripcion": {
-            "eu": "Tonalitate guztiak, maiorrak eta minorrak. Aukeratu bat eta ikusi haren akorde diatonikoak, bigarren mailako dominanteak eta sentsibleak.",
+            "eu": "Tonalitate guztiak, maiorrak eta minorrak. Aukeratu bat eta ikusi haren akorde diatonikoak, dominante sekundarioak eta sentsibleak." add .
+            ,
             "es": "Todas las tonalidades, mayores y menores. Elige una y verás sus acordes diatónicos, dominantes secundarias y sensibles secundarias."
           },
           "url": {
