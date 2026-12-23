@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Musika-analisia</title>
+  <meta name="description" content="Musika aztertu, ikasi eta lantzeko webguneak. Webs para estudiar, practicar y analizar música.">
+  <meta name="theme-color" content="#a9bdc9">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/old-standard-tt-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estiloa.css">
+</head>
+<body>
+  <header class="azala">
+    <div class="hizkuntza" role="group" aria-label="Hizkuntza / Idioma">
+      <button type="button" data-lang="eu" lang="eu">Euskara</button>
+      <button type="button" data-lang="es" lang="es">Castellano</button>
+    </div>
+    <h1 id="titulua">Musika-analisia</h1>
+    <p id="azalpena"></p>
+  </header>
+  <main class="orria">
+    <p id="egilea" class="egilea"></p>
+    <div id="partitura"></div>
+    <noscript><p>Orri honek JavaScript behar du. / Esta página necesita JavaScript.</p></noscript>
+  </main>
+  <script src="js/notazioa.js"></script>
+  <script src="js/portala.js"></script>
+</body>
+</html>

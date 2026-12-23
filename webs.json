@@ -1,0 +1,91 @@
+{
+  "portal": {
+    "titulo": { "eu": "Musika-analisia", "es": "Análisis musical" },
+    "descripcion": {
+      "eu": "Musika aztertu, ikasi eta lantzeko webguneak",
+      "es": "Webs para estudiar, practicar y analizar música"
+    },
+    "autor": "Urtzi Iraizoz"
+  },
+
+  "secciones": [
+    {
+      "id": "teoria",
+      "titulo": { "eu": "Teoria", "es": "Teoría" },
+      "color": "azul",
+      "paginas": [
+        {
+          "titulo": { "eu": "Bostdunen zirkulua", "es": "Círculo de quintas" },
+          "descripcion": {
+            "eu": "Hogeita hamar tonalitate, maiorrak eta minorrak. Aukeratu bat eta ikusi haren akorde diatonikoak, bigarren mailako dominanteak eta sentsibleak.",
+            "es": "Las treinta tonalidades, mayores y menores. Elige una y verás sus acordes diatónicos, dominantes secundarias y sensibles secundarias."
+          },
+          "url": {
+            "eu": "https://urtziiraizoz83.github.io/bostdunenzirkulua/#diatonic",
+            "es": "https://urtziiraizoz83.github.io/bostdunenzirkulua/es/#diatonic"
+          },
+          "musica": "F4 C5 G4 D5 A4 E5 B4"
+        }
+      ]
+    },
+
+    {
+      "id": "jolasak",
+      "titulo": { "eu": "Jolasak", "es": "Juegos" },
+      "descripcion": {
+        "eu": "Taldean jokatzeko; irakasleak zuzentzen du.",
+        "es": "Para jugar en grupo; corrige el profesor o la profesora."
+      },
+      "color": "rojo",
+      "paginas": [
+        {
+          "titulo": { "eu": "Bitarte Katea", "es": "Cadena de intervalos" },
+          "descripcion": {
+            "eu": "Nota batetik abiatu, bitartea aplikatu eta esan zein notatara iritsi zaren. Hurrengo jokalariak hortik jarraitzen du.",
+            "es": "Parte de una nota, aplica el intervalo y di a qué nota llegas. El siguiente jugador continúa desde ahí."
+          },
+          "url": "https://urtziiraizoz83.github.io/interbaloenkatea/",
+          "musica": "D4 F#4 C5 A4 Bb4 E4",
+          "idioma": { "clave": "bitarte-katea-config-v2", "campo": "lang" }
+        },
+        {
+          "titulo": { "eu": "Kuatriadak", "es": "Cuatríadas" },
+          "descripcion": {
+            "eu": "Asmatu zein akorde mota den (7, △, −7, ø edo °7), pentagraman, belarriz edo teklatuan.",
+            "es": "Adivina qué tipo de acorde es (7, △, −7, ø o °7) en el pentagrama, de oído o en el teclado."
+          },
+          "url": "https://urtziiraizoz83.github.io/kuatriadenjolasa/",
+          "musica": "G4+B4+D5+F5 C4+E4+G4+B4 D4+F4+A4+C5 B3+D4+F4+A4 G#4+B4+D5+F5",
+          "idioma": { "clave": "kuatriadak-lang", "formato": "json" }
+        },
+        {
+          "titulo": { "eu": "Armadurak", "es": "Armaduras" },
+          "descripcion": {
+            "eu": "Begiratu armadurari eta esan zein tonalitate den, maiorrean edo minorrean, sol giltzan.",
+            "es": "Mira la armadura y di qué tonalidad es, en mayor o en menor, en clave de sol."
+          },
+          "url": "https://urtziiraizoz83.github.io/Armadurak/armadurak/",
+          "musica": "3b Eb4 G4 Bb4 Eb5",
+          "idioma": { "clave": "armadurak-lang" }
+        }
+      ]
+    },
+
+    {
+      "id": "forma",
+      "titulo": { "eu": "Forma analizatzailea", "es": "Analizador de forma" },
+      "color": "verde",
+      "paginas": [
+        {
+          "descripcion": {
+            "eu": "Kargatu audio bat, jarri markak entzun ahala eta banatu obra ataletan eta azpi-ataletan. Analisia gorde eta geroago berriro ireki dezakezu.",
+            "es": "Carga un audio, pon marcas mientras escuchas y divide la obra en secciones y subsecciones. Puedes guardar el análisis y volver a abrirlo después."
+          },
+          "url": "https://urtziiraizoz83.github.io/forma_analizatzailea/",
+          "musica": "(G4 A4 B4) | (G4 A4 B4) | (E5 D5 C5) | (G4 A4 B4)",
+          "idioma": { "clave": "analizador-forma:lang" }
+        }
+      ]
+    }
+  ]
+}
