@@ -30,7 +30,6 @@ h1{font:700 clamp(2.6rem,8vw,5.6rem)/1.02 var(--titulua);letter-spacing:-.015em;
 
 /* Orria / Hoja */
 .orria{max-width:1240px;margin:0 auto;padding:30px clamp(18px,5vw,72px) 72px;background:var(--papera);min-height:60vh}
-.egilea{text-align:right;font-family:var(--titulua);font-style:italic;font-size:1.1rem}
 
 /* Atala = sistema / Sección = sistema */
 .atala{--kolorea:var(--tinta);margin-top:28px;scroll-margin-top:20px}

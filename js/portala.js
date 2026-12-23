@@ -88,7 +88,6 @@
     const portal = data.portal || {};
     if (portal.titulo) { $('#titulua').textContent = tr(portal.titulo); document.title = tr(portal.titulo); }
     $('#azalpena').textContent = tr(portal.descripcion);
-    $('#egilea').textContent = tr(portal.autor);
 
     data.secciones.forEach((sec, i) => {
       const s = make('section', 'atala');
