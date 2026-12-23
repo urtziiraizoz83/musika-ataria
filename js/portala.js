@@ -9,9 +9,9 @@
   const COLORS = { azul: '#1d4fb8', rojo: '#bf2626', verde: '#1a7443', morado: '#7437a6', naranja: '#a84e08', turquesa: '#0b6f76' };
   const CYCLE = Object.values(COLORS);
   const UI = {
-    eu: { open: 'Ireki', play: 'Entzun', stop: 'Gelditu', soon: 'Laster', opens: n => `Ireki: ${n}`, plays: n => `Entzun pentagrama: ${n}`,
+    eu: { open: 'Ireki', soon: 'Laster', opens: n => `Ireki: ${n}`,
       errTitle: 'Ezin izan da webguneen zerrenda kargatu.', errRetry: 'Kargatu orria berriro. Arazoak jarraitzen badu, begiratu webs.json fitxategia:', errFile: 'Orria fitxategi gisa ireki da. Ordenagailuan probatzeko, zerbitzari lokal bat behar da (ikusi README.md).' },
-    es: { open: 'Abrir', play: 'Escuchar', stop: 'Parar', soon: 'Próximamente', opens: n => `Abrir: ${n}`, plays: n => `Escuchar el pentagrama: ${n}`,
+    es: { open: 'Abrir', soon: 'Próximamente', opens: n => `Abrir: ${n}`,
       errTitle: 'No se ha podido cargar la lista de webs.', errRetry: 'Recarga la página. Si sigue fallando, revisa el archivo webs.json:', errFile: 'La página se ha abierto como archivo. Para probarla en el ordenador hace falta un servidor local (ver README.md).' }
   };
 
@@ -46,28 +46,10 @@
     } catch (e) { /* localStorage ez dago erabilgarri */ }
   }
 
-  function playButton(cell, name) {
-    const b = make('button');
-    b.type = 'button';
-    const label = on => {
-      const svg = N.el('svg', { viewBox: '0 0 14 14', 'aria-hidden': 'true' });
-      N.el('path', { d: on ? 'M2 2h10v10H2z' : 'M2 1l11 6-11 6z' }, svg);
-      b.replaceChildren(svg, document.createTextNode(on ? UI[lang].stop : UI[lang].play));
-      b.setAttribute('aria-label', on ? UI[lang].stop : UI[lang].plays(name));
-    };
-    label(false);
-    let on = false;
-    b.addEventListener('click', () => {
-      if (on) return N.stop();
-      if (N.play(cell.music, () => cell.groups, () => { on = false; label(false); })) { on = true; label(true); }
-    });
-    return b;
-  }
-
   function measure(page, sectionTitle) {
     const root = make('article', 'konpasa');
     const svg = N.el('svg', { class: 'pentagrama', 'aria-hidden': 'true' }, root);
-    const cell = { root, svg, music: N.parse(page.musica), groups: [] };
+    const cell = { root, svg, music: N.parse(page.musica) };
     if (cell.music.bad.length) console.warn(`webs.json, "musica": ${cell.music.bad.join(' ')}`);
     const title = tr(page.titulo), name = title || sectionTitle;
     const box = make('div', 'testua');
@@ -82,14 +64,12 @@
       ['click', 'auxclick'].forEach(ev => a.addEventListener(ev, () => passLang(page.idioma)));
       acts.append(a);
     } else acts.append(make('span', 'laster', UI[lang].soon));
-    if (cell.music.items.some(i => i.notes)) acts.append(playButton(cell, name));
     box.append(acts);
     root.append(box);
     return cell;
   }
 
   function render() {
-    N.stop();
     const ui = UI[lang];
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
@@ -143,7 +123,7 @@
         row.style.gridTemplateColumns = `repeat(${count}, minmax(0, 1fr))`;
         for (let c = 0; c < count; c++, i++) {
           const cell = sec.list[i], w = width / count;
-          cell.groups = N.draw(cell.svg, cell.music, w, { clef: c === 0, end: sec.last && i === n - 1 ? 'final' : 'single' });
+          N.draw(cell.svg, cell.music, w, { clef: c === 0, end: sec.last && i === n - 1 ? 'final' : 'single' });
           N.arc(c === 0 ? 4 : 10, w - 10, 30, 24, cell.svg, 4);
           row.append(cell.root);
         }

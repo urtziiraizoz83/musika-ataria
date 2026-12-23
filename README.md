@@ -84,4 +84,3 @@ Para verlo en tu ordenador no basta con abrir `index.html` con doble clic: usa G
 ## Licencias
 
 Old Standard TT, Alegreya Sans y Bravura (símbolos musicales): SIL Open Font License, textos en `fonts/`.
-# musika-ataria

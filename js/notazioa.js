@@ -1,4 +1,4 @@
-/* Pentagramak marraztu eta jo / Dibuja y toca los pentagramas.
+/* Pentagramak marraztu / Dibuja los pentagramas.
  * "musica" eremuaren idazkera / Escritura del campo "musica":
  *   C4 F#4 Bb4   notak / notas (C=do … B=si, zenbakia = oktaba)
  *   C4+E4+G4     akordea / acorde
@@ -20,7 +20,6 @@
   const NS = 'http://www.w3.org/2000/svg';
   const MID = 72, TOP = MID - 20, HEIGHT = 122;
   const STEP = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
-  const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
   const KEY = { '#': ['F5', 'C5', 'G5', 'D5', 'A4', 'E5', 'B4'], b: ['B4', 'E5', 'A4', 'D5', 'G4', 'C5', 'F4'] };
 
   function pitch(s) {
@@ -28,8 +27,7 @@
     if (!m) return null;
     const l = m[1].toUpperCase(), o = +m[3];
     const pos = o * 7 + STEP[l];
-    return { l, acc: m[2], pos, y: MID - (pos - (4 * 7 + 6)) * 5,
-      midi: 12 * (o + 1) + SEMI[l] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) };
+    return { l, acc: m[2], pos, y: MID - (pos - (4 * 7 + 6)) * 5 };
   }
 
   function parse(text) {
@@ -117,47 +115,5 @@
     return groups;
   }
 
-  /* ---------- Soinua / Sonido ---------- */
-  let ctx = null, current = null;
-  function stop() {
-    if (!current) return;
-    const c = current; current = null;
-    c.timers.forEach(clearTimeout);
-    c.gain.gain.setTargetAtTime(0, ctx.currentTime, .03);
-    c.lit().forEach(n => n && n.g.classList.remove('jotzen'));
-    c.onEnd();
-  }
-  // getGroups: funtzioa, tamaina aldatzean pentagrama berriz marrazten delako
-  function play(music, getGroups, onEnd) {
-    stop();
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return false;
-    ctx = ctx || new AC();
-    ctx.resume();
-    const out = ctx.createGain(); out.gain.value = .5; out.connect(ctx.destination);
-    const me = current = { gain: out, timers: [], onEnd, lit: getGroups };
-    let t = .06;
-    music.items.forEach(it => {
-      if (it.bar) { t += .08; return; }
-      const len = it.notes.length > 1 ? 1 : .4;
-      it.notes.forEach(p => {
-        const f = 440 * Math.pow(2, (p.midi - 69) / 12), at = ctx.currentTime + t;
-        [[1, .5], [2, .16], [3, .06]].forEach(([h, v]) => {
-          const o = ctx.createOscillator(), g = ctx.createGain();
-          o.frequency.value = f * h;
-          g.gain.setValueAtTime(0, at);
-          g.gain.linearRampToValueAtTime(v / Math.sqrt(it.notes.length), at + .012);
-          g.gain.exponentialRampToValueAtTime(.0008, at + (len + .5) / Math.sqrt(h));
-          o.connect(g).connect(out); o.start(at); o.stop(at + len + .6);
-        });
-      });
-      const light = on => () => { const n = getGroups()[it.i]; if (n) n.g.classList.toggle('jotzen', on); };
-      me.timers.push(setTimeout(light(true), t * 1000), setTimeout(light(false), (t + len) * 1000));
-      t += len;
-    });
-    me.timers.push(setTimeout(() => { if (current === me) { current = null; onEnd(); } }, (t + .3) * 1000));
-    return true;
-  }
-
-  window.Notazioa = { parse, draw, arc, play, stop, el };
+  window.Notazioa = { parse, draw, arc, el };
 })();
