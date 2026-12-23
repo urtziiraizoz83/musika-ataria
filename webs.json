@@ -16,8 +16,7 @@
         {
           "titulo": { "eu": "Bostdunen zirkulua", "es": "Círculo de quintas" },
           "descripcion": {
-            "eu": "Tonalitate guztiak, maiorrak eta minorrak. Aukeratu bat eta ikusi haren akorde diatonikoak, dominante sekundarioak eta sentsibleak."
-            ,
+            "eu": "Tonalitate guztiak, maiorrak eta minorrak. Aukeratu bat eta ikusi haren akorde diatonikoak, dominante sekundarioak eta sentsibleak.",
             "es": "Todas las tonalidades, mayores y menores. Elige una y verás sus acordes diatónicos, dominantes secundarias y sensibles secundarias."
           },
           "url": {
@@ -67,6 +66,16 @@
           "url": "https://urtziiraizoz83.github.io/Armadurak/armadurak/",
           "musica": "3b Eb4 G4 Bb4 Eb5",
           "idioma": { "clave": "armadurak-lang" }
+        },
+        {
+          "titulo": { "eu": "Modoak", "es": "Modos" },
+          "descripcion": {
+            "eu": "Asmatu eskala zein modutan dagoen (joniarra, doriarra, frigiarra, lidiarra, mixolidiarra edo eoliarra), pentagraman, belarriz edo teklatuan.",
+            "es": "Adivina en qué modo está la escala (jónico, dórico, frigio, lidio, mixolidio o eólico) en el pentagrama, de oído o en el teclado."
+          },
+          "url": "https://urtziiraizoz83.github.io/modoenjolasa/",
+          "musica": "D4 E4 F4 G4 A4 B4 C5 D5",
+          "idioma": { "clave": "modoak-lang", "formato": "json" }
         }
       ]
     },

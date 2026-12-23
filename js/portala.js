@@ -9,9 +9,9 @@
   const COLORS = { azul: '#1d4fb8', rojo: '#bf2626', verde: '#1a7443', morado: '#7437a6', naranja: '#a84e08', turquesa: '#0b6f76' };
   const CYCLE = Object.values(COLORS);
   const UI = {
-    eu: { open: 'Ireki', soon: 'Laster', opens: n => `Ireki: ${n}`,
+    eu: { open: 'Ireki', soon: 'Laster', opens: n => `Ireki: ${n} (fitxa berrian)`,
       errTitle: 'Ezin izan da webguneen zerrenda kargatu.', errRetry: 'Kargatu orria berriro. Arazoak jarraitzen badu, begiratu webs.json fitxategia:', errFile: 'Orria fitxategi gisa ireki da. Ordenagailuan probatzeko, zerbitzari lokal bat behar da (ikusi README.md).' },
-    es: { open: 'Abrir', soon: 'Próximamente', opens: n => `Abrir: ${n}`,
+    es: { open: 'Abrir', soon: 'Próximamente', opens: n => `Abrir: ${n} (en otra pestaña)`,
       errTitle: 'No se ha podido cargar la lista de webs.', errRetry: 'Recarga la página. Si sigue fallando, revisa el archivo webs.json:', errFile: 'La página se ha abierto como archivo. Para probarla en el ordenador hace falta un servidor local (ver README.md).' }
   };
 
@@ -60,6 +60,8 @@
     if (url) {
       const a = make('a', '', UI[lang].open);
       a.href = url;
+      a.target = '_blank';      // fitxa berrian / en otra pestaña
+      a.rel = 'noopener';
       a.setAttribute('aria-label', UI[lang].opens(name));
       ['click', 'auxclick'].forEach(ev => a.addEventListener(ev, () => passLang(page.idioma)));
       acts.append(a);
