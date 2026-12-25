@@ -24,6 +24,36 @@
             "es": "https://urtziiraizoz83.github.io/bostdunenzirkulua/es/#diatonic"
           },
           "musica": "C5 F4 B4 E4 A4 D4 G4 C4"
+        },
+        {
+          "titulo": { "eu": "Harmonikoen seriea", "es": "La serie de armónicos" },
+          "descripcion": {
+            "eu": "Nota bakar baten barruan nota asko daude. Ikusi eta entzun lehen hamabi partzialak, eta aldatu haien indarra tinbrea nola aldatzen den entzuteko.",
+            "es": "Dentro de una sola nota hay muchas. Mira y escucha los doce primeros parciales, y cambia su intensidad para oír cómo varía el timbre."
+          },
+          "url": "https://urtziiraizoz83.github.io/serie_harmonikoa_teoria/",
+          "musica": "G3 G4 D5 G5 B5",
+          "idioma": { "clave": "harmonikoak-lang" }
+        },
+        {
+          "titulo": { "eu": "Kuatriadak harmonia tonalean", "es": "Las cuatríadas en la armonía tonal" },
+          "descripcion": {
+            "eu": "Nola eraikitzen diren, zer alderanzketa dituzten eta zer funtzio izan ohi duten harmonia tonalean.",
+            "es": "Cómo se construyen, qué inversiones tienen y qué función suelen tener en la armonía tonal."
+          },
+          "url": "https://urtziiraizoz83.github.io/kuatriadak_teoria/",
+          "musica": "D4+F4+A4+C5 G4+B4+D5+F5 C4+E4+G4+B4",
+          "idioma": { "clave": "kuatriaden-teoria-lang" }
+        },
+        {
+          "titulo": { "eu": "Modoak: zazpi nota, kolore asko", "es": "Los modos: siete notas, muchos colores" },
+          "descripcion": {
+            "eu": "Modoen historia laburra eta bakoitza identifikatzeko gakoa: nota bereizgarria.",
+            "es": "Una breve historia de los modos y la clave para reconocer cada uno: la nota característica."
+          },
+          "url": "https://urtziiraizoz83.github.io/modoakteoria/",
+          "musica": "F4 G4 A4 B4 C5 D5 E5 F5",
+          "idioma": { "clave": "modoen-teoria-lang" }
         }
       ]
     },
